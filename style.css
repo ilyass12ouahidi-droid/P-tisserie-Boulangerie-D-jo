@@ -1,0 +1,252 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background-color: #f7f5f0;
+  color: #24302c;
+  min-height: 100vh;
+}
+
+/* الشريط العلوي */
+.navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e6e2d8;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(36, 48, 44, 0.05);
+}
+
+.nav-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f4e3d;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.nav-btn {
+  background-color: #f0ede6;
+  color: #4a5752;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.nav-btn:hover {
+  background-color: #e2ddd2;
+}
+
+.nav-btn.active {
+  background-color: #1f4e3d;
+  color: #ffffff;
+}
+
+/* المحتوى الرئيسي */
+.main-container {
+  max-width: 850px;
+  margin: 28px auto;
+  padding: 0 16px 40px;
+}
+
+.page-section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.page-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* واجهة الصفحة الرئيسية */
+.hero-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 28px 22px;
+  text-align: center;
+  border: 1px solid #eae6dc;
+  box-shadow: 0 8px 25px rgba(31, 78, 61, 0.06);
+}
+
+.badge {
+  display: inline-block;
+  background-color: #eaf3ef;
+  color: #1f4e3d;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.hero-card h1 {
+  font-size: 26px;
+  color: #1c2824;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.hero-card > p {
+  color: #5c6964;
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto 20px;
+}
+
+.hero-image-box {
+  width: 100%;
+  height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ebe7de;
+  margin-bottom: 20px;
+}
+
+.hero-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.info-item {
+  background-color: #f9f7f2;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #ece8de;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-item strong {
+  color: #1f4e3d;
+  font-size: 14px;
+}
+
+.info-item span {
+  color: #5c6964;
+  font-size: 13.5px;
+}
+
+.explore-btn {
+  background-color: #1f4e3d;
+  color: #ffffff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.explore-btn:hover {
+  background-color: #163a2d;
+}
+
+/* أقسام الطعام */
+.section-title {
+  font-size: 22px;
+  color: #1f4e3d;
+  margin-bottom: 18px;
+  padding-right: 10px;
+  border-right: 4px solid #c59b46;
+}
+
+.dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.dish-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #eae6dc;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s;
+}
+
+.dish-card:hover {
+  transform: translateY(-3px);
+}
+
+.dish-img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  background-color: #ebe7de;
+  display: block;
+}
+
+.dish-body {
+  padding: 16px;
+}
+
+.dish-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dish-top h3 {
+  font-size: 17px;
+  color: #1c2824;
+}
+
+.price {
+  background-color: #f6efe0;
+  color: #9e7424;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.dish-body p {
+  font-size: 13.5px;
+  color: #63706b;
+  line-height: 1.55;
+}

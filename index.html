@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pâtisserie Boulangerie D’jo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- الشريط العلوي (5 خيارات: الصفحة الرئيسية + 4 أنواع طعام) -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">Pâtisserie Boulangerie D’jo</div>
+      <div class="nav-links">
+        <button class="nav-btn active" onclick="showSection('home', this)">الصفحة الرئيسية</button>
+        <button class="nav-btn" onclick="showSection('mains', this)">أطباق رئيسية</button>
+        <button class="nav-btn" onclick="showSection('salads', this)">سلطات ومقبلات</button>
+        <button class="nav-btn" onclick="showSection('drinks', this)">مشروبات</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-container">
+
+    <!-- الخيار 1: الصفحة الرئيسية (واجهة تعريف المطعم) -->
+    <section id="home" class="page-section active">
+      <div class="hero-card">
+        <span class="badge">welcome to Pâtisserie Boulangerie D’jo</span>
+        <h1>نكهات أصيلة تُحضّر بكل حب وإتقان</h1>
+
+        <!-- ضع صورتك في مجلد images باسم restaurant.jpg -->
+        <div class="hero-image-box">
+          <img src="interface.jpg" alt="واجهة المطعم">
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <strong>🕒 أوقات العمل</strong>
+            <span>يومياً من 12:00 ظهراً إلى 12:00 ليلاً</span>
+          </div>
+          <div class="info-item">
+            <strong>📍 العنوان</strong>
+            <span>Lotissement elnakhil n:4, Fkih Ben Salah 23200</span>
+          </div>
+        </div>
+
+        <button class="explore-btn" onclick="showSection('mains', document.querySelectorAll('.nav-btn')[1])">
+          تصفح قائمة الطعام
+        </button>
+      </div>
+    </section>
+
+    <!-- الخيار 2: أطباق رئيسية -->
+    <section id="mains" class="page-section">
+      <h2 class="section-title">أطباق رئيسية</h2>
+
+      <div class="dishes-grid">
+        <div class="dish-card">
+          <img src="beef_tajin.png" alt="طاجين لحم" class="dish-img">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3>طاجين لحم بالبرقوق</h3>
+              <span class="price">65 DH</span>
+            </div>
+            <p>لحم طري مطهو على نار هادئة مع البرقوق المعسل واللوز المحمص.</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="dajaj_maxwi.png" alt="دجاج مشوي" class="dish-img">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3>نصف دجاج مشوي بالأعشاب</h3>
+              <span class="price">50 DH</span>
+            </div>
+            <p>يُقدم مع خضار سوتيه وأرز متبل وصلصة خفيفة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- الخيار 4: سلطات ومقبلات -->
+    <section id="salads" class="page-section">
+      <h2 class="section-title">سلطات ومقبلات</h2>
+      <div class="dishes-grid">
+        <div class="dish-card">
+          <img src="salad_sezar.png" alt="سلطة سيزر" class="dish-img">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3>سلطة سيزر بالدجاج</h3>
+              <span class="price">35 DH</span>
+            </div>
+            <p>خس طازج، صدر دجاج مشوي، جبن بارميزان وخبز محمص.</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="difirent_salad.png" alt="سلطة متنوعة" class="dish-img">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3>سلطة الواحة المنعشة</h3>
+              <span class="price">30 DH</span>
+            </div>
+            <p>تشكيلة خضروات موسمية مع الأفوكادو وصلصة الليمون وزيت الزيتون.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الخيار 5: مشروبات وحلويات -->
+    <section id="drinks" class="page-section">
+      <h2 class="section-title">مشروبات وحلويات</h2>
+      <div class="dishes-grid">
+        <div class="dish-card">
+          <img src="juse_avocado.png" alt="عصير أفوكادو" class="dish-img">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3>عصير أفوكادو بالمكسرات</h3>
+              <span class="price">22 DH</span>
+            </div>
+            <p>عصير طازج محضّر بالحليب البارد والعسل الطبيعي والمكسرات.</p>
+          </div>
+        </div>
+
+        <div class="dish-card">
+          <img src="juse_banan.png" alt="عصير الموز" class="dish-img">
+          <div class="dish-body">
+            <div class="dish-top">
+              <h3>عصير بالموز</h3>
+              <span class="price">25 DH</span>
+            </div>
+            <p>طبقة بسكويت مقرمشة مع كريمة ناعمة وصلصة الفراولة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
