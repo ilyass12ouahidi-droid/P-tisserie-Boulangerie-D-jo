@@ -3,142 +3,536 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pâtisserie Boulangerie D’jo</title>
+  <title>نقطة الذوق - قصتنا وقائمة الطعام</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- الشريط العلوي (5 خيارات: الصفحة الرئيسية + 4 أنواع طعام) -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <div class="logo">Pâtisserie Boulangerie D’jo</div>
-      <div class="nav-links">
-        <button class="nav-btn active" onclick="showSection('home', this)">الصفحة الرئيسية</button>
-        <button class="nav-btn" onclick="showSection('mains', this)">أطباق رئيسية</button>
-        <button class="nav-btn" onclick="showSection('salads', this)">سلطات ومقبلات</button>
-        <button class="nav-btn" onclick="showSection('drinks', this)">مشروبات</button>
-      </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">نقطة <em>الذوق</em></div>
+      <nav class="tabs">
+        <button class="tab-btn active" onclick="openTab('home', this)">البداية</button>
+        <button class="tab-btn" onclick="openTab('menu', this)">القائمة والطلب</button>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <main class="main-container">
+  <main class="wrap">
+    <!-- =====================================
+         واجهة البداية (موسعة وغنية بالتفاصيل)
+         ===================================== -->
+    <section id="home" class="view active">
+      <div class="home-sections">
 
-    <!-- الخيار 1: الصفحة الرئيسية (واجهة تعريف المطعم) -->
-    <section id="home" class="page-section active">
-      <div class="hero-card">
-        <span class="badge">welcome to Pâtisserie Boulangerie D’jo</span>
-        <h1>نكهات أصيلة تُحضّر بكل حب وإتقان</h1>
+        <!-- 1. الواجهة الترحيبية -->
+        <div class="bento-hero">
+          <div class="main-banner">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80" alt="طبق رئيسي">
+            <div class="banner-copy">
+              <span class="tag">تجربة طهي حصرية داخل المطعم</span>
+              <h1>نكهات جريئة تُحضّر أمامك بشغف</h1>
+              <p>من اختيار أجود قطع اللحم الطازجة إلى تتبيلتنا السرية على الفحم الطبيعي؛ نقدم لك تجربة طعام متكاملة في أجواء هادئة ومريحة.</p>
+              <button class="cta-gold" onclick="openTab('menu', document.querySelectorAll('.tab-btn')[1])">اكتشف القائمة واطلب الآن</button>
+            </div>
+          </div>
 
-        <!-- ضع صورتك في مجلد images باسم restaurant.jpg -->
-        <div class="hero-image-box">
-          <img src="interface.jpg" alt="واجهة المطعم">
+          <div class="side-stack">
+            <div class="side-card">
+              <small>أوقات العمل</small>
+              <strong>يومياً من 12:30 ظهراً إلى 12:00 ليلاً</strong>
+              <span>نستقبلكم طوال أيام الأسبوع لوجبات الغداء والعشاء المتأخر.</span>
+            </div>
+            <div class="side-card">
+              <small>نظام الخدمة</small>
+              <strong>طلب ذكي من طاولتك</strong>
+              <span>امسح رمز الطاولة، اختر أطباقك وتعديلاتك الخاصة، وأرسل الطلب مباشرة للمطبخ.</span>
+            </div>
+          </div>
         </div>
 
-        <div class="info-grid">
-          <div class="info-item">
-            <strong>🕒 أوقات العمل</strong>
-            <span>يومياً من 12:00 ظهراً إلى 12:00 ليلاً</span>
-          </div>
-          <div class="info-item">
-            <strong>📍 العنوان</strong>
-            <span>Lotissement elnakhil n:4, Fkih Ben Salah 23200</span>
+        <!-- 2. فيديو تشويقي للبرغر -->
+        <div class="video-showcase">
+          <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-chef-preparing-a-burger-in-a-kitchen-43962-large.mp4" type="video/mp4">
+          </video>
+          <div class="video-overlay">
+            <span class="tag">سرّ البرغر لدينا</span>
+            <h2>لحم طازج مشوي على اللهب مع جبن ذائب</h2>
+            <p>نحضّر كل قطعة برغر عند الطلب لضمان العصارة المثالية والقرمشة الطازجة، مع إمكانية تعديل المكونات حسب رغبتك.</p>
+            <button class="cta-gold" onclick="openTab('menu', document.querySelectorAll('.tab-btn')[1])">جرّب البرغر الآن</button>
           </div>
         </div>
 
-        <button class="explore-btn" onclick="showSection('mains', document.querySelectorAll('.nav-btn')[1])">
-          تصفح قائمة الطعام
-        </button>
+        <!-- 3. قصتنا ورحلتنا -->
+        <div class="story-grid">
+          <div class="story-text">
+            <span class="tag">قصتنا ورحلتنا</span>
+            <h2>من شغف الشواء إلى مائدتك</h2>
+            <p>
+              بدأت رحلة <strong>نقطة الذوق</strong> بفكرة بسيطة: تقديم أطباق مشوية وبرغر بمعايير عالية دون تعقيد. نؤمن بأن سر الطبق الرائع يكمن في جودة المكونات الطازجة التي تُشترى صباح كل يوم، والاهتمام بأدق تفاصيل التحضير لتناسب ذوق كل زائر.
+            </p>
+            <div class="journey-steps">
+              <div class="step-box">
+                <strong>100%</strong>
+                <span>مكونات طازجة يومياً</span>
+              </div>
+              <div class="step-box">
+                <strong>+25</strong>
+                <span>طبق ومشروب مميز</span>
+              </div>
+              <div class="step-box">
+                <strong>15 د</strong>
+                <span>متوسط وقت التحضير</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80" alt="أجواء المطعم">
+          </div>
+        </div>
+
+        <!-- 4. معرض صور مختارة -->
+        <div class="gallery-section">
+          <h2>لقطات من مطبخنا وأجوائنا</h2>
+          <div class="gallery-grid">
+            <div class="gallery-card">
+              <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="برغر اللحم">
+              <div class="gallery-caption">برغر اللحم المدخن</div>
+            </div>
+            <div class="gallery-card">
+              <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" alt="مشاوي الفحم">
+              <div class="gallery-caption">مشاوي طازجة على الفحم</div>
+            </div>
+            <div class="gallery-card">
+              <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" alt="عصائر منعشة">
+              <div class="gallery-caption">موهيتو وعصائر طبيعية</div>
+            </div>
+            <div class="gallery-card">
+              <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" alt="حلويات">
+              <div class="gallery-caption">تحليات الشوكولاتة الدافئة</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. معلومات إضافية -->
+        <div class="info-cards-row">
+          <div class="side-card">
+            <small>الموقع الجغرافي</small>
+            <strong>قلب المدينة - شارع المسيرة</strong>
+            <span>موقع مركزي سهل الوصول مع جلسات عائلية وأخرى للشباب.</span>
+          </div>
+          <div class="side-card">
+            <small>تخصيص الوجبات</small>
+            <strong>اطلب على ذوقك</strong>
+            <span>بدون ملح، بدون سكر، أو بدون صلصات معينة؛ اكتب ملاحظتك وسنلتزم بها بدقة.</span>
+          </div>
+          <div class="side-card">
+            <small>سياسة الطلب</small>
+            <strong>الخدمة داخل القاعة فقط</strong>
+            <span>نعتذر عن عدم توفر التوصيل الخارجي حفاظاً على جودة وسخونة الأطباق.</span>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- الخيار 2: أطباق رئيسية -->
-    <section id="mains" class="page-section">
-      <h2 class="section-title">أطباق رئيسية</h2>
+    <!-- =====================================
+         قسم القائمة والطلب (داخل المطعم فقط)
+         ===================================== -->
+    <section id="menu" class="view">
+      <div class="zone-banner">
+        <span>📍 التحقق من التواجد داخل المطعم:</span>
+        <span class="zone-status" id="zoneStatusText">سيتم التحقق من موقعك عند الضغط على "إضافة إلى السلة"</span>
+      </div>
 
-      <div class="dishes-grid">
-        <div class="dish-card">
-          <img src="beef_tajin.png" alt="طاجين لحم" class="dish-img">
-          <div class="dish-body">
-            <div class="dish-top">
-              <h3>طاجين لحم بالبرقوق</h3>
-              <span class="price">65 DH</span>
-            </div>
-            <p>لحم طري مطهو على نار هادئة مع البرقوق المعسل واللوز المحمص.</p>
-          </div>
+      <div class="controls-bar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="ابحث عن طبق أو مكون..." oninput="filterMenu()">
+          <button class="clear-btn" id="clearSearch" onclick="resetSearch()">✕</button>
         </div>
 
-        <div class="dish-card">
-          <img src="dajaj_maxwi.png" alt="دجاج مشوي" class="dish-img">
-          <div class="dish-body">
-            <div class="dish-top">
-              <h3>نصف دجاج مشوي بالأعشاب</h3>
-              <span class="price">50 DH</span>
-            </div>
-            <p>يُقدم مع خضار سوتيه وأرز متبل وصلصة خفيفة.</p>
-          </div>
+        <div class="filter-pills">
+          <button class="pill-btn active" onclick="setCategory('all', this)">الكل</button>
+          <button class="pill-btn" onclick="setCategory('mains', this)">الأطباق الرئيسية</button>
+          <button class="pill-btn" onclick="setCategory('drinks', this)">المشروبات</button>
+          <button class="pill-btn" onclick="setCategory('desserts', this)">الحلويات</button>
         </div>
       </div>
-    </section>
 
-
-    <!-- الخيار 4: سلطات ومقبلات -->
-    <section id="salads" class="page-section">
-      <h2 class="section-title">سلطات ومقبلات</h2>
-      <div class="dishes-grid">
-        <div class="dish-card">
-          <img src="salad_sezar.png" alt="سلطة سيزر" class="dish-img">
-          <div class="dish-body">
-            <div class="dish-top">
-              <h3>سلطة سيزر بالدجاج</h3>
-              <span class="price">35 DH</span>
+      <div class="menu-list" id="menuList">
+        <article class="item-row" data-category="mains">
+          <img class="item-thumb" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=80" alt="مشاوي">
+          <div class="item-info">
+            <div class="item-head">
+              <h3>تشكيلة مشاوي الفحم</h3>
+              <span class="item-price">90 د.م</span>
             </div>
-            <p>خس طازج، صدر دجاج مشوي، جبن بارميزان وخبز محمص.</p>
+            <p>قطع لحم متبلة على نار هادئة مع صوص الأعشاب وبطاطا مقرمشة.</p>
+            <button class="add-to-cart-btn" onclick="handleAddToCart('تشكيلة مشاوي الفحم', 90, this)">+ إضافة إلى السلة</button>
           </div>
-        </div>
+        </article>
 
-        <div class="dish-card">
-          <img src="difirent_salad.png" alt="سلطة متنوعة" class="dish-img">
-          <div class="dish-body">
-            <div class="dish-top">
-              <h3>سلطة الواحة المنعشة</h3>
-              <span class="price">30 DH</span>
+        <article class="item-row" data-category="mains">
+          <img class="item-thumb" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" alt="برغر">
+          <div class="item-info">
+            <div class="item-head">
+              <h3>برغر اللحم المشوي</h3>
+              <span class="item-price">65 د.م</span>
             </div>
-            <p>تشكيلة خضروات موسمية مع الأفوكادو وصلصة الليمون وزيت الزيتون.</p>
+            <p>شريحة لحم بقري مشوية على الفحم مع جبن الشيدر وصلصة خاصة.</p>
+            <button class="add-to-cart-btn" onclick="handleAddToCart('برغر اللحم المشوي', 65, this)">+ إضافة إلى السلة</button>
           </div>
-        </div>
+        </article>
+
+        <article class="item-row" data-category="drinks">
+          <img class="item-thumb" src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80" alt="موهيتو">
+          <div class="item-info">
+            <div class="item-head">
+              <h3>ليمون ونعناع مثلج</h3>
+              <span class="item-price">25 د.م</span>
+            </div>
+            <p>عصير ليمون طبيعي مع أوراق نعناع طازجة وثلج مجروش.</p>
+            <button class="add-to-cart-btn" onclick="handleAddToCart('ليمون ونعناع مثلج', 25, this)">+ إضافة إلى السلة</button>
+          </div>
+        </article>
+
+        <article class="item-row" data-category="desserts">
+          <img class="item-thumb" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80" alt="تحلية">
+          <div class="item-info">
+            <div class="item-head">
+              <h3>فوندون الشوكولاتة الداكنة</h3>
+              <span class="item-price">40 د.م</span>
+            </div>
+            <p>كيك دافئ محشو بالشوكولاتة البلجيكية الذائبة مع آيس كريم الفانيليا.</p>
+            <button class="add-to-cart-btn" onclick="handleAddToCart('فوندون الشوكولاتة الداكنة', 40, this)">+ إضافة إلى السلة</button>
+          </div>
+        </article>
       </div>
     </section>
-
-    <!-- الخيار 5: مشروبات وحلويات -->
-    <section id="drinks" class="page-section">
-      <h2 class="section-title">مشروبات وحلويات</h2>
-      <div class="dishes-grid">
-        <div class="dish-card">
-          <img src="juse_avocado.png" alt="عصير أفوكادو" class="dish-img">
-          <div class="dish-body">
-            <div class="dish-top">
-              <h3>عصير أفوكادو بالمكسرات</h3>
-              <span class="price">22 DH</span>
-            </div>
-            <p>عصير طازج محضّر بالحليب البارد والعسل الطبيعي والمكسرات.</p>
-          </div>
-        </div>
-
-        <div class="dish-card">
-          <img src="juse_banan.png" alt="عصير الموز" class="dish-img">
-          <div class="dish-body">
-            <div class="dish-top">
-              <h3>عصير بالموز</h3>
-              <span class="price">25 DH</span>
-            </div>
-            <p>طبقة بسكويت مقرمشة مع كريمة ناعمة وصلصة الفراولة.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <script src="script.js"></script>
+  <!-- نافذة رفض الطلب عند التواجد خارج المطعم -->
+  <div class="blocked-modal-overlay" id="blockedModal">
+    <div class="blocked-box">
+      <div class="blocked-icon">✕</div>
+      <h3 id="blockedTitle">لا يمكن إتمام الطلب من خارج المطعم</h3>
+      <p id="blockedMessage">
+        هذا المطعم يقدّم الخدمة داخل المطعم فقط، ولا يمكن قبول الطلبات من خارج موقع المطعم أو بعد مغادرته.
+      </p>
+      <button class="blocked-close-btn" onclick="closeBlockedModal()">حسناً</button>
+    </div>
+  </div>
+
+  <!-- شريط السلة العائم -->
+  <div class="floating-cart-bar" id="floatingCart" onclick="toggleCartModal(true)">
+    <div>
+      <span class="cart-badge" id="cartCountBadge">0</span>
+      <span>عرض السلة وإرسال الطلب</span>
+    </div>
+    <span id="floatingTotal">0 د.م</span>
+  </div>
+
+  <!-- نافذة السلة وإرسال واتساب -->
+  <div class="cart-modal-overlay" id="cartModal">
+    <div class="cart-modal">
+      <div class="modal-header">
+        <h2>طلبك داخل المطعم</h2>
+        <button class="close-modal" onclick="toggleCartModal(false)">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="cartItemsContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+        <div class="dinein-box">
+          <label for="tableNumber">رقم الطاولة (مطلوب لخدمة الطاولة)</label>
+          <input type="text" id="tableNumber" class="field-input" placeholder="مثال: طاولة 5">
+        </div>
+
+        <div>
+          <input type="text" id="generalNote" class="field-input" placeholder="ملاحظات إضافية (مثال: بدون سكر، بدون ملح، طهي جيد...)">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="total-row">
+          <span>المجموع الكلي (الطوطال):</span>
+          <span id="modalTotal">0 د.م</span>
+        </div>
+        <button class="whatsapp-send-btn" onclick="sendWhatsAppOrder()">
+          إرسال الطلب عبر واتساب 💬
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RESTAURANT_PHONE = "212600000000";
+    const RESTAURANT_LAT = 32.3373;   // إحداثيات المطعم
+    const RESTAURANT_LNG = -6.3498;
+    const MAX_ALLOWED_METERS = 120;
+
+    let activeCategory = 'all';
+    let cart = [];
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setCategory(category, btn) {
+      activeCategory = category;
+      document.querySelectorAll('.pill-btn').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      filterMenu();
+    }
+
+    function filterMenu() {
+      const input = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearch');
+      const query = input.value.trim().toLowerCase();
+      const items = document.querySelectorAll('#menuList .item-row');
+
+      clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+
+      items.forEach(item => {
+        const itemCat = item.getAttribute('data-category');
+        const title = item.querySelector('h3').textContent.toLowerCase();
+        const desc = item.querySelector('p').textContent.toLowerCase();
+
+        const matchesCategory = (activeCategory === 'all') || (itemCat === activeCategory);
+        const matchesSearch = title.includes(query) || desc.includes(query);
+
+        item.classList.toggle('hidden', !(matchesCategory && matchesSearch));
+      });
+    }
+
+    function resetSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      input.focus();
+      filterMenu();
+    }
+
+    function getDistanceInMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function showBlockedModal(title, message) {
+      document.getElementById('blockedTitle').textContent = title;
+      document.getElementById('blockedMessage').textContent = message;
+      document.getElementById('blockedModal').classList.add('open');
+    }
+
+    function closeBlockedModal() {
+      document.getElementById('blockedModal').classList.remove('open');
+    }
+
+    function updateZoneStatusUI(state, text) {
+      const el = document.getElementById('zoneStatusText');
+      el.className = `zone-status ${state}`;
+      el.textContent = text;
+    }
+
+    function handleAddToCart(name, price, btnEl) {
+      if (!navigator.geolocation) {
+        showBlockedModal(
+          "الموقع الجغرافي غير مدعوم",
+          "لا يمكن التحقق من وجودك داخل المطعم لأن متصفحك لا يدعم تحديد الموقع الجغرافي."
+        );
+        return;
+      }
+
+      const originalText = btnEl.textContent;
+      btnEl.disabled = true;
+      btnEl.textContent = "⏳ جاري التحقق...";
+      updateZoneStatusUI("", "⏳ جاري التحقق من موقعك بالنسبة للمطعم...");
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          btnEl.disabled = false;
+          btnEl.textContent = originalText;
+
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const distance = Math.round(getDistanceInMeters(lat, lng, RESTAURANT_LAT, RESTAURANT_LNG));
+
+          if (distance <= MAX_ALLOWED_METERS) {
+            updateZoneStatusUI("inside", `✅ مؤكد: أنت داخل المطعم (المسافة: ${distance} متر)`);
+            addItemToCart(name, price);
+          } else {
+            updateZoneStatusUI("outside", `⛔ خارج المطعم (المسافة: ${distance} متر) — لا يُسمح بالطلب`);
+            showBlockedModal(
+              "لا يمكن قبول الطلب من خارج المطعم",
+              `يبدو أنك خارج نطاق المطعم (المسافة الحالية حوالي ${distance} متر). المطعم لا يقدم خدمة خارجية، والطلب متاح فقط داخل المطعم.`
+            );
+          }
+        },
+        () => {
+          btnEl.disabled = false;
+          btnEl.textContent = originalText;
+          updateZoneStatusUI("outside", "⚠️ تعذر التحقق من الموقع — يجب السماح بالوصول للموقع من داخل المطعم");
+          showBlockedModal(
+            "يرجى تفعيل الموقع الجغرافي",
+            "لم نتمكن من التحقق من أنك داخل المطعم. يرجى السماح بالوصول إلى الموقع (GPS) وأنت داخل المطعم لإضافة الأطباق."
+          );
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function addItemToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1, note: "" });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+      if (cart.length === 0) {
+        toggleCartModal(false);
+      }
+    }
+
+    function updateItemNote(index, value) {
+      cart[index].note = value;
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      const floatingCart = document.getElementById('floatingCart');
+      document.getElementById('cartCountBadge').textContent = totalItems;
+      document.getElementById('floatingTotal').textContent = `${totalPrice} د.م`;
+      document.getElementById('modalTotal').textContent = `${totalPrice} د.م`;
+
+      floatingCart.classList.toggle('visible', totalItems > 0);
+
+      const container = document.getElementById('cartItemsContainer');
+      container.innerHTML = "";
+
+      cart.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="cart-item-top">
+            <div>
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-price">${item.price * item.qty} د.م (${item.price} د.م للواحد)</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+              <strong>${item.qty}</strong>
+              <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+          <input type="text" class="item-note-input"
+            placeholder="تعديل خاص (مثال: بدون سكر، بدون ملح، بدون بصل...)"
+            value="${item.note}"
+            oninput="updateItemNote(${idx}, this.value)">
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function toggleCartModal(open) {
+      const modal = document.getElementById('cartModal');
+      if (open && cart.length > 0) {
+        modal.classList.add('open');
+      } else {
+        modal.classList.remove('open');
+      }
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) return;
+
+      const tableNum = document.getElementById('tableNumber').value.trim();
+      if (!tableNum) {
+        alert("يرجى إدخال رقم الطاولة أولاً.");
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        showBlockedModal("الموقع غير متاح", "لا يمكن تأكيد تواجدك داخل المطعم.");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const dist = Math.round(getDistanceInMeters(lat, lng, RESTAURANT_LAT, RESTAURANT_LNG));
+
+          if (dist > MAX_ALLOWED_METERS) {
+            cart = [];
+            updateCartUI();
+            toggleCartModal(false);
+            showBlockedModal(
+              "تم رفض الطلب — أنت خارج المطعم",
+              `المسافة الحالية (${dist} متر) خارج نطاق المطعم. يُسمح بالطلب فقط داخل المطعم.`
+            );
+            return;
+          }
+
+          let totalPrice = 0;
+          let message = `*طلب جديد (داخل المطعم)*\n`;
+          message += `*🪑 رقم الطاولة:* ${tableNum}\n`;
+          message += `*📍 المسافة من مركز المطعم:* ${dist} متر\n`;
+          message += `*🗺️ الموقع:* https://www.google.com/maps?q=${lat},${lng}\n\n`;
+          message += `*📋 تفاصيل الطلب:*\n`;
+
+          cart.forEach((item, i) => {
+            const sub = item.price * item.qty;
+            totalPrice += sub;
+            message += `${i + 1}. *${item.name}* × ${item.qty} = ${sub} د.م\n`;
+            if (item.note.trim() !== "") {
+              message += `   🔸 _ملاحظة:_ ${item.note.trim()}\n`;
+            }
+          });
+
+          const generalNote = document.getElementById('generalNote').value.trim();
+          if (generalNote !== "") {
+            message += `\n*📝 ملاحظات إضافية:* ${generalNote}\n`;
+          }
+
+          message += `\n*💰 المجموع الكلي (الطوطال): ${totalPrice} د.م*`;
+
+          const url = `https://wa.me/${RESTAURANT_PHONE}?text=${encodeURIComponent(message)}`;
+          window.open(url, '_blank');
+        },
+        () => {
+          showBlockedModal(
+            "تعذر تأكيد الموقع",
+            "يجب السماح بالوصول إلى الموقع (GPS) داخل المطعم لإتمام الطلب."
+          );
+        },
+        { enableHighAccuracy: true }
+      );
+    }
+  </script>
 </body>
 </html>
